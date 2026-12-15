@@ -1,5 +1,5 @@
 /*
-                        Next Smaller Element (Medium level)
+                        Next Smaller Element
 
 You are given an integer array arr[ ]. For every element in the array, your task is to find its Next Smaller Element (NSE).
 
