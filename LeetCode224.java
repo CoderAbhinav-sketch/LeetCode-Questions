@@ -33,51 +33,53 @@ There will be no two consecutive operators in the input.
 Every number and running calculation will fit in a signed 32-bit integer.
 
  */
-
-
 class Solution {
     public int calculate(String s) {
-        
-        Stack<Integer> stack = new Stack<>();
-        int result = 0;
-        int number = 0;
-        int sign =1;
-
-        for(int i =0;i<s.length();i++){
+        int n = s.length();
+        int sum = 0;
+        int sign = 1;
+        // Stack Create 
+        Stack <Integer> st = new Stack<>();
+        for(int i = 0;i<n;i++){
             char ch = s.charAt(i);
+            if(ch >= '0' && ch <= '9'){
+                int num = 0;
 
-            if(Character.isDigit(ch)){
-                number = number * 10 + (ch - '0');
+                while(i < n && s.charAt(i) >= '0' && s.charAt(i) <= '9' ){
+                    // char convert to Integer 
+                    num = num * 10 + (s.charAt(i) - '0');
+                    i++;
+                }
+                sum += num * sign;
+                i--;
             }
+            // Addition
             else if (ch == '+'){
-                result += sign * number;
-                number = 0;
                 sign =1;
             }
-            else if(ch == '-'){
-                result += sign * number;
-                number = 0;
+            // Subtraction
+            else if (ch == '-'){
                 sign = -1;
             }
+            // Open Bracket 
             else if (ch == '('){
-                stack.push(result);
-                stack.push(sign);
+                st.push(sum);
+                st.push(sign);
 
-                result = 0;
+                sum = 0;
                 sign = 1;
             }
-            else if (ch ==')'){
-                result += sign * number ;
-                number = 0;
-
-                result *= stack.pop();
-                result += stack.pop();
+            // Closing Bracket 
+            else if (ch == ')'){
+                sum*= st.pop(); // Sign Multiply
+                sum+= st.pop(); //  Add Sum
             }
         }
-        result += sign * number;
-        return result;
+        return sum;
     }
 }
+
+
 
 // Time Complexity = o(n);
 // Space Complexity = o(n);
